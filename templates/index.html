@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OfferLens · Job ad checker</title>
+<link rel="stylesheet" href="/static/style.css">
+<header><a href="/"><svg width="32" height="34" viewBox="0 0 32 34"><path fill="#275ada" d="M16 0L31 6V16Q30 27 16 34Q2 27 1 16V6Z"/><path d="M9 16l5 5 9-10" stroke="white" stroke-width="3" fill="none"/></svg>OfferLens</a><span>Student safety toolkit</span></header>
+<main>
+{% if saved %}<aside role="status">Report saved for review.</aside>{% endif %}
+{% if error %}<aside role="alert">{{error}}</aside>{% endif %}
+<small>JOB & INTERNSHIP CHECKER</small>
+<h1>Check an offer before you apply.</h1>
+<p>Spot payment requests, risky promises and missing company details.</p>
+<div class="grid">
+<form action="/check#assessment" method="post">
+<div class="row"><h2>Advertisement</h2><button type="button" class="link" id="example">Try random ad ↻</button></div>
+<label for="ad">Job or internship text</label>
+<textarea id="ad" name="ad" required maxlength="8000" placeholder="Paste the full advertisement here…">{{data.ad}}</textarea>
+<h3>Company details <span>Optional</span></h3>
+<p>Fill in details from the ad to improve detection.</p>
+{% for key,label,hint in [('company','Company name','e.g. Northstar Labs'),('website','Website','northstar.example'),('email','Recruiter email','jobs@northstar.example')] %}
+<label>{{label}}<input name="{{key}}" type="{{'email' if key=='email' else 'text'}}" maxlength="254" value="{{data[key]}}" placeholder="{{hint}}"></label>
+{% endfor %}
+<button class="primary">Check advertisement →</button>
+</form>
+<section id="assessment">
+<h2>Risk assessment</h2>
+{% if result %}
+<div class="meter {{result.level}}" style="--value:{{result.score}}%"><strong>{{result.score}}</strong>/100</div>
+<h2 class="center">{{result.level}} risk</h2>
+<p class="center">{{"Verify the offer with your placement office before proceeding." if result.score>=30 else "Few signals detected. Confirm the employer independently."}}</p>
+{% for reason,quote,points in result.findings %}
+<article><b>+{{points}}</b> {{reason}}<p>“{{quote}}”</p></article>
+{% else %}<article>No warning phrases matched.</article>{% endfor %}
+<article><b>+{{result.nlp}}</b> Language classifier (out of 20)</article>
+<article><b>+{{result.missing|length * 6}}</b> Missing or unrecognized details<p>{{result.missing|join(' · ') or 'All three details detected.'}}</p></article>
+<p>Checks cover text and domain consistency only. Company identity is unverified.</p>
+<details><summary>Report suspicious advertisement</summary>
+<form method="post" action="/report">
+<input type="hidden" name="token" value="{{session.token}}">
+{% for key,value in data.items() %}<input type="hidden" name="{{key}}" value="{{value}}">{% endfor %}
+<label>Reason<select name="reason">{% for item in reasons %}<option>{{item}}</option>{% endfor %}</select></label>
+<label>Notes (optional)<textarea name="notes" maxlength="500"></textarea></label>
+<p>This saves the ad, company details, score and report for the project owner. Remove private information first.</p>
+<button class="primary">Save report</button></form></details>
+{% else %}
+<div class="empty">
+<svg width="140" height="130" viewBox="0 0 140 130" fill="none" stroke="#3766d9" stroke-width="3"><circle cx="70" cy="65" r="60" fill="#edf3ff" stroke="none"/><rect x="39" y="22" width="62" height="83" rx="7" fill="white"/><path d="M51 40h36M51 52h25M51 64h15" stroke-linecap="round"/><circle cx="91" cy="81" r="22" fill="#d5e5ff"/><path d="M107 98l16 16" stroke-width="8" stroke-linecap="round"/><path d="M81 81l7 7 13-14"/></svg>
+<h3>Your results will appear here</h3><p>Check an ad to see its score and the reasons behind it.</p></div>
+{% endif %}
+<footer>A risk score is a screening signal. It cannot prove fraud or guarantee a safe offer.</footer>
+</section></div></main>
+<script src="/static/samples.js"></script></html>

@@ -1,0 +1,9 @@
+.cache/
+.python/
+.venv/
+instance/
+__pycache__/
+.vercel/
+.env*
+
+*.sqlite*

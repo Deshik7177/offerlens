@@ -1,0 +1,9 @@
+.venv/
+.cache/
+.python/
+instance/
+__pycache__/
+*.sqlite*
+.env*
+test_app.py
+README.md

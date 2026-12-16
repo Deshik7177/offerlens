@@ -1,0 +1,18 @@
+*{box-sizing:border-box}body{margin:0;background:#f5f7fc;color:#142443;font:15px/1.5 "Segoe UI",sans-serif}
+header,.row,a{display:flex;align-items:center;justify-content:space-between}header{padding:17px max(5%,(100% - 1060px)/2);background:white;border-bottom:1px solid #dde4ef}
+a{gap:9px;font-size:23px;font-weight:750;letter-spacing:-1px;color:inherit;text-decoration:none}
+main{width:min(90%,1060px);margin:48px auto}small,b,.link{color:#2456cf}small{font-weight:750;letter-spacing:1.6px}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.12;letter-spacing:-1.7px;margin:10px 0}
+p,span,footer{color:#566782;margin:5px 0;font-size:14px}main>p{font-size:17px}
+.grid{display:grid;grid-template-columns:1.16fr 1fr;gap:24px;margin-top:30px;align-items:start}
+.grid>*,aside{background:white;border:1px solid #dde4ef;border-radius:18px;padding:28px;box-shadow:0 5px 20px #23356607}
+h2,h3{margin:0;letter-spacing:-.45px}h2{font-size:21px}h3{margin-top:20px}span{font-weight:400;letter-spacing:0}
+label{display:block;margin-top:15px;font-size:14px;font-weight:600}
+input,textarea,select,button{font:inherit;color:inherit;background:white;border:1px solid #ccd6e6;border-radius:9px;padding:11px;width:100%;margin-top:6px;font-weight:400}
+textarea{height:145px;resize:vertical}details textarea{height:80px}button,summary{cursor:pointer;font-weight:600}
+.link{border:none;width:auto;padding:0;margin:0;font-size:14px}.primary{background:#2657d6;color:white;padding:13px;margin-top:22px;border:0}.primary:hover{background:#1842ac}
+.empty,.center{text-align:center}.empty{padding:115px 8%}
+footer,aside{background:#eff5ff;padding:16px;border-radius:10px;margin-top:22px}aside{margin:0 0 20px}
+article,details{border-top:1px solid #e1e7ef;padding:14px 0;margin-top:8px;overflow-wrap:anywhere}summary{color:#ab3827}
+.meter{--color:#198065;background:radial-gradient(white 59%,transparent 60%),conic-gradient(var(--color) var(--value),#edf0f6 0);border-radius:50%;width:142px;height:142px;margin:22px auto 10px;display:flex;align-items:baseline;justify-content:center;padding-top:40px}.High{--color:#ce4532}.Moderate{--color:#c67c06}strong{font-size:40px;color:var(--color)}
+@media(max-width:750px){.grid{grid-template-columns:100%}.grid>*{padding:19px}.empty{padding:30px 5%}header span{font-size:12px}main{margin:28px auto}}
